@@ -1,0 +1,33 @@
+{
+  "_nota": "Fuente única de packs y precios. La usan la web (src/config/site.ts) y el servidor de pagos (server/). Los precios se cobran SIEMPRE desde aquí en el servidor, nunca desde el navegador. separatePrice = lo mismo comprado por separado en esta tienda (no un 'precio antes' inventado).",
+  "packs": [
+    {
+      "id": "kit",
+      "name": "Kit Casa",
+      "detail": "9 puntas PH2 + 50 tacos de expansión",
+      "price": 24.95,
+      "separatePrice": 29.9,
+      "tag": "El más elegido"
+    },
+    {
+      "id": "kit2",
+      "name": "2 × Kit Casa",
+      "detail": "Uno para ti y otro para regalar",
+      "price": 42.95,
+      "separatePrice": 49.9,
+      "tag": "Mejor precio por kit"
+    },
+    {
+      "id": "puntas",
+      "name": "Solo puntas",
+      "detail": "9 puntas PH2 magnéticas (25–150 mm)",
+      "price": 14.95
+    },
+    {
+      "id": "tacos",
+      "name": "Solo tacos",
+      "detail": "50 tacos 6×14 mm con su tornillo",
+      "price": 14.95
+    }
+  ]
+}

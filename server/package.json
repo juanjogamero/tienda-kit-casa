@@ -1,0 +1,20 @@
+{
+  "name": "taller-en-casa-pagos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Servidor de pagos (Stripe Checkout) y registro de pedidos para la landing de Taller en Casa",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch --env-file=.env src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "nodemailer": "^10.6.7",
+    "stripe": "^23.3.0"
+  }
+}
