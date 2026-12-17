@@ -17,7 +17,7 @@ const fakeStripe = {
 };
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pedidos-"));
 const mails = [];
-const config = { siteUrl: "https://tienda.unespacio.es", webhookSecret: secret, admin: { user: "juanjo", password: "clave-segura" }, brand: "Taller en Casa" };
+const config = { siteUrl: "https://tienda.unespacio.es", webhookSecret: secret, admin: { user: "admin", password: "clave-segura" }, brand: "Taller en Casa" };
 const app = createApp({
   stripe: fakeStripe, config, packs: loadPacks(), store: createOrderStore(dir),
   notifier: { newOrder: async (o) => mails.push(["new", o.id]), shipped: async (o) => mails.push(["shipped", o.id]) },
@@ -28,7 +28,7 @@ before(() => new Promise((r) => { server = app.listen(0, () => { base = `http://
 after(() => server.close());
 
 const form = (o) => new URLSearchParams(o).toString();
-const basic = "Basic " + Buffer.from("juanjo:clave-segura").toString("base64");
+const basic = "Basic " + Buffer.from("admin:clave-segura").toString("base64");
 
 test("checkout: pack válido redirige a Stripe con el precio del servidor", async () => {
   const r = await fetch(`${base}/checkout`, { method: "POST", redirect: "manual", headers: { "content-type": "application/x-www-form-urlencoded" }, body: form({ pack: "kit", price: "0.01" }) });

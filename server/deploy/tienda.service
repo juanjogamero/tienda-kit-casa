@@ -1,0 +1,28 @@
+# /etc/systemd/system/tienda.service
+[Unit]
+Description=API de pagos de la tienda
+After=network.target
+
+[Service]
+User=tienda
+Group=tienda
+WorkingDirectory=/opt/tienda/server
+ExecStart=/usr/bin/node --env-file=/opt/tienda/server/.env src/index.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+Environment=DATA_DIR=/var/lib/tienda
+# Aislamiento
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/tienda
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target
